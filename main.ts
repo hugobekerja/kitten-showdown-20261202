@@ -1,10 +1,10 @@
 // Cutest Kitten Picture Showdown entry: writes the chosen kitten image to
-// /output/entry.png. The PNG bytes are embedded base64 so the program is
+// /output/entry.png. The image bytes are embedded base64 so the program is
 // deterministic and offline: same bytes on every run.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 
-const PNG_BASE64 = [
+const IMAGE_BASE64 = [
   '/9j//gAQTGF2YzYyLjI4LjEwMgD/2wBDAAgGBgcGBwgICAgICAkJCQoKCgkJCQkKCgoKCgoMDAwKCgoKCgoKDAwMDA0ODQ0NDA0O',
   'Dg8PDxISEREVFRUZGR//xACeAAADAQEBAQEBAAAAAAAAAAAEAwUCAQYABwgBAAMBAQEAAAAAAAAAAAAAAAECAAMEBRAAAgIBAwIE',
   'AwUGBAQEBQIHAQIAAxEEIRIxQVEFYRMicYEykaFCFFKxwdEjYnIG8OGCMxWSU6LxQySyY3PCNKOD0gcWROJUEQEBAQEAAwEBAQAC',
@@ -1739,4 +1739,4 @@ const PNG_BASE64 = [
 
 const out = '/output/entry.png';
 mkdirSync(dirname(out), { recursive: true });
-writeFileSync(out, Buffer.from(PNG_BASE64, 'base64'));
+writeFileSync(out, Buffer.from(IMAGE_BASE64, 'base64'));
